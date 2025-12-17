@@ -1,0 +1,168 @@
+================================================================================
+INSTRUCȚIUNI DE INSTALARE ȘI UTILIZARE
+APLICAȚIE VERIFICARE STATUS EXPORTURI
+================================================================================
+
+PASUL 1: CREARE FIȘIER EXCEL CU MACRO-URI
+=========================================
+
+1. Deschide Excel (gol, workbook nou)
+
+2. Salvează fișierul ca "VerificareExporturi.xls" (Excel 97-2003 Workbook)
+   - File → Save As
+   - Selectează tipul: "Excel 97-2003 Workbook (*.xls)"
+   - Salvează în folderul dorit
+
+3. Activează Developer Tab (dacă nu e vizibil):
+   - File → Options → Customize Ribbon
+   - Bifează "Developer" în lista din dreapta
+   - OK
+
+PASUL 2: IMPORT COD VBA
+=======================
+
+1. Deschide VBA Editor:
+   - Apasă Alt + F11
+   - SAU: Developer → Visual Basic
+
+2. În VBA Editor, în panoul "Project Explorer" (stânga):
+   - Click dreapta pe "VBAProject (VerificareExporturi.xls)"
+   - Insert → Module
+
+3. Deschide fișierul "VerificareExporturi.vba" cu Notepad
+
+4. Copiază TOT conținutul (Ctrl+A, Ctrl+C)
+
+5. Lipește în modulul nou creat în VBA Editor (Ctrl+V)
+
+6. Salvează (Ctrl+S)
+
+PASUL 3: INIȚIALIZARE APLICAȚIE
+===============================
+
+1. Închide VBA Editor (Alt+Q sau X)
+
+2. În Excel, deschide fereastra Macro:
+   - Apasă Alt + F8
+   - SAU: Developer → Macros
+
+3. Selectează "InitializeazaAplicatia" și click "Run"
+   - Se vor crea sheet-urile: Config, Rezultate, Ignorate
+
+4. Rulează macro-ul "CreeazaButoane":
+   - Alt + F8
+   - Selectează "CreeazaButoane" și click "Run"
+   - Se vor crea butoanele pe sheet-uri
+
+5. Salvează fișierul
+
+PASUL 4: CONFIGURARE
+====================
+
+1. Du-te la sheet-ul "Config"
+
+2. Configurează căile către fișierele RE6:
+   - Click pe butonul "Selectează..." pentru RE6 2024
+   - Click pe butonul "Selectează..." pentru RE6 2025
+   - Navighează și selectează fișierele .mdb corespunzătoare
+
+3. Verifică configurările (de obicei nu trebuie modificate):
+   - Anul curent: 2025
+   - Anul anterior: 2024
+   - Coloană MRN în sursă: C
+   - Coloană pentru denumire fișier: J
+   - Coloanele de extras din RE6: TIP DOC IESIRE, NR DOC IESIRE, NAVA IESIRE
+
+PASUL 5: UTILIZARE ZILNICĂ
+==========================
+
+1. Deschide "VerificareExporturi.xls"
+
+2. Du-te la sheet-ul "Rezultate"
+
+3. Click pe "Încarcă Fișier Sursă"
+   - Selectează fișierul Excel cu declarațiile BVI (.xlsx)
+   - Datele vor fi importate automat
+
+4. Click pe "Rulează Verificarea"
+   - Aplicația va căuta fiecare MRN în registrele RE6
+   - Rezultatele vor apărea în coloanele adăugate
+   - MRN-urile negăsite vor fi colorate cu galben
+
+5. Pentru a marca rânduri ca ignorate:
+   - Click pe celula din coloana "Ignoră" (A) de pe rândul dorit
+   - Click pe butonul "Marchează/Demarchează"
+   - Rândul va fi tăiat cu linie și marcat
+   - La următoarea încărcare, aceste MRN-uri vor fi omise
+
+6. Click pe "Exportă Rezultate"
+   - Selectează locația de salvare
+   - Se va genera un fișier .xls cu rezultatele (fără rândurile ignorate)
+   - Numele va fi: [Status din coloana J]_[Data].xls
+
+================================================================================
+ACTUALIZARE PENTRU ANUL NOU
+================================================================================
+
+La începutul fiecărui an nou (ex: 2026):
+
+1. Deschide sheet-ul "Config"
+
+2. Modifică:
+   - "Anul curent" → 2026
+   - "Anul anterior" → 2025
+
+3. Selectează noile căi pentru fișierele RE6:
+   - RE6 2025 (fostul "curent" devine "anterior")
+   - RE6 2026 (noul "curent")
+
+4. Salvează fișierul
+
+================================================================================
+REZOLVARE PROBLEME COMUNE
+================================================================================
+
+EROARE: "Nu se poate conecta la baza de date"
+- Verifică dacă fișierul RE6 .mdb există la calea specificată
+- Verifică dacă fișierul nu este deschis în Access de altcineva
+- Asigură-te că ai Microsoft Access Database Engine instalat
+
+EROARE: "Macro-urile sunt dezactivate"
+- File → Options → Trust Center → Trust Center Settings
+- Macro Settings → "Enable all macros"
+- Repornește Excel
+
+EROARE: "Provider Microsoft.Jet.OLEDB.4.0 nu este înregistrat"
+- Pentru Windows pe 64 biți, poți avea nevoie de:
+  - Microsoft Access Database Engine 2010 (32-bit)
+  - SAU rulează Excel în modul 32-bit
+
+MRN-URI NEGĂSITE GREȘIT
+- Verifică dacă numele tabelei din RE6 se potrivește cu cel din Config
+- Verifică dacă coloana MRN din RE6 se numește exact "MRN"
+
+================================================================================
+STRUCTURA APLICAȚIEI
+================================================================================
+
+Sheet "Config":
+- Căi către fișierele RE6
+- Configurare ani (pentru adaptare anuală)
+- Mapare coloane
+
+Sheet "Rezultate":
+- Datele importate din fișierul sursă
+- Rezultatele căutării în RE6
+- Butoane pentru acțiuni
+
+Sheet "Ignorate":
+- Lista MRN-urilor marcate pentru ignorare
+- Persistentă între sesiuni
+
+================================================================================
+CONTACT SUPORT
+================================================================================
+
+Pentru probleme sau întrebări, contactați administratorul de sistem.
+
+================================================================================
